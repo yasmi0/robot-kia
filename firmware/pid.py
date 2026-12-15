@@ -8,6 +8,9 @@ class PIDController:
         self.previous_error = 0.0
 
     def update(self, setpoint, measurement, dt):
+        if dt <= 0:
+            raise ValueError("dt must be greater than zero")
+            
         error = setpoint - measurement
 
         proportional = self.kp * error
