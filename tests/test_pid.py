@@ -78,6 +78,35 @@ class TestPIDController(unittest.TestCase):
 
         self.assertAlmostEqual(output, 0.0)
 
+    def test_invalid_dt_nan(self):
+        pid = PIDController(
+            kp=1.0,
+            ki=1.0,
+            kd=1.0
+        )
+
+        with self.assertRaises(ValueError):
+            pid.update(10, 0, float("nan"))
+
+    def test_invalid_dt_infinity(self):
+        pid = PIDController(
+            kp=1.0,
+            ki=1.0,
+            kd=1.0
+        )
+
+        with self.assertRaises(ValueError):
+            pid.update(10, 0, float("inf"))
+
+    def test_invalid_dt_negative_infinity(self):
+        pid = PIDController(
+            kp=1.0,
+            ki=1.0,
+            kd=1.0
+        )
+
+        with self.assertRaises(ValueError):
+            pid.update(10, 0, float("-inf"))
 
 if __name__ == "__main__":
     unittest.main()
