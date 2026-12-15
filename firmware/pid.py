@@ -1,3 +1,5 @@
+import math
+
 class PIDController:
     def __init__(
         self,
@@ -18,8 +20,12 @@ class PIDController:
         self.previous_error = 0.0
 
     def update(self, setpoint, measurement, dt):
-        if dt <= 0:
-            raise ValueError("dt must be greater than zero")
+
+        # Validasi sampling time
+        if not math.isfinite(dt) or dt <= 0:
+            raise ValueError(
+                "dt must be finite and greater than zero"
+            )
 
         # Menghitung error
         error = setpoint - measurement
