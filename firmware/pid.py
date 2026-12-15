@@ -21,19 +21,53 @@ class PIDController:
         if dt <= 0:
             raise ValueError("dt must be greater than zero")
 
+        # Menghitung error
         error = setpoint - measurement
 
+        # Komponen proportional
         proportional = self.kp * error
 
-        self.integral += error * dt
-        integral = self.ki * self.integral
-
+        # Komponen derivative
         derivative = self.kd * (
             error - self.previous_error
         ) / dt
 
-        output = proportional + integral + derivative
+        # Kandidat nilai integral
+        candidate_integral = self.integral + error * dt
 
+        # Kandidat keluaran PID
+        candidate_output = (
+            proportional
+            + self.ki * candidate_integral
+            + derivative
+        )
+
+        # Perubahan kontribusi integral
+        integral_change = self.ki * error * dt
+
+        # Deteksi kondisi windup
+        upper_windup = (
+            candidate_output > self.output_max
+            and integral_change > 0
+        )
+
+        lower_windup = (
+            candidate_output < self.output_min
+            and integral_change < 0
+        )
+
+        # Conditional integration
+        if not (upper_windup or lower_windup):
+            self.integral = candidate_integral
+
+        # Menghitung keluaran PID
+        output = (
+            proportional
+            + self.ki * self.integral
+            + derivative
+        )
+
+        # Membatasi keluaran
         output = max(
             self.output_min,
             min(self.output_max, output)
