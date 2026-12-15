@@ -12,3 +12,9 @@ untuk pengembangan sistem robotika.
 
 ## Bahasa Pemrograman
 Python 3.
+
+## Menjalankan Unit Test
+
+```bash
+python3 -m unittest discover -s tests -v
+```
