@@ -1,0 +1,26 @@
+# ROS 2
+build/
+install/
+log/
+
+# Robot data
+*.bag
+*.db3
+
+# Environment
+.env
+.venv/
+venv/
+
+# Editor
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Firmware build
+.pio/
+*.o
+*.elf
